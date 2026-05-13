@@ -1,2 +1,2 @@
 # repaso-django
-curso interactibo y de reapso de django
+curso interactivo y de reapso de django
