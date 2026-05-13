@@ -1,0 +1,41 @@
+{% extends 'basics/base.html' %}
+
+{% block title %}Nuevo Ejercicio - Curso de Django{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>✍️ Crear Nuevo Ejercicio</h2>
+    <p style="color: #666; margin-top: 0.5rem;">Añade un ejercicio interactivo para esta lección</p>
+</div>
+
+<form method="post" style="margin-top: 1.5rem;">
+    {% csrf_token %}
+    
+    <div>
+        <label for="id_pregunta">Pregunta:</label>
+        {{ form.pregunta }}
+    </div>
+    
+    <div>
+        <label for="id_opcion_correcta">Opción Correcta:</label>
+        {{ form.opcion_correcta }}
+    </div>
+    
+    <div>
+        <label for="id_opciones_incorrectas">Opciones Incorrectas:</label>
+        {{ form.opciones_incorrectas }}
+        <small style="color: #666;">Separa las opciones con comas. Ejemplo: opcion1, opcion2, opcion3</small>
+    </div>
+    
+    <div>
+        <label for="id_explicacion">Explicación (opcional):</label>
+        {{ form.explicacion }}
+        <small style="color: #666;">Explica por qué la respuesta es correcta</small>
+    </div>
+    
+    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+        <button type="submit" class="btn">Guardar Ejercicio</button>
+        <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'basics/base.html' %}
+
+{% block title %}Inicio - Curso de Django{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>¡Bienvenido al Curso Interactivo de Django! 🚀</h2>
+    <p style="margin-top: 1rem;">
+        Este es un curso práctico donde aprenderás Django creando y resolviendo ejercicios interactivos.
+        Explora las categorías, estudia las lecciones y pon a prueba tus conocimientos con los ejercicios.
+    </p>
+</div>
+
+<div class="card">
+    <h3>📚 Categorías Disponibles</h3>
+    {% if categorias %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem;">
+            {% for categoria in categorias %}
+            <div class="card" style="margin-bottom: 0; border: 1px solid #e0e0e0;">
+                <h4>{{ categoria.nombre }}</h4>
+                <p style="color: #666; margin: 0.5rem 0;">{{ categoria.descripcion|truncatewords:20 }}</p>
+                <p style="color: #999; font-size: 0.9rem;">{{ categoria.lecciones.count }} lecciones</p>
+                <a href="{% url 'categoria_detalle' categoria.pk %}" class="btn" style="margin-top: 1rem;">Ver categoría</a>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="margin-top: 1rem;">No hay categorías disponibles aún. ¡Crea la primera desde el panel de administración!</p>
+        <a href="{% url 'admin:basics_categoria_add' %}" class="btn" style="margin-top: 1rem;">Crear categoría</a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>🎯 ¿Cómo usar este curso?</h3>
+    <ol style="margin-left: 1.5rem; margin-top: 1rem; line-height: 2;">
+        <li>Explora las <strong>categorías</strong> para ver los temas disponibles</li>
+        <li>Estudia las <strong>lecciones</strong> dentro de cada categoría</li>
+        <li>Resuelve los <strong>ejercicios</strong> para poner a prueba tu conocimiento</li>
+        <li>Recibe retroalimentación inmediata sobre tus respuestas</li>
+    </ol>
+</div>
+{% endblock %}

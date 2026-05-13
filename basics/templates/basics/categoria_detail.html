@@ -1,0 +1,34 @@
+{% extends 'basics/base.html' %}
+
+{% block title %}{{ categoria.nombre }} - Curso de Django{% endblock %}
+
+{% block content %}
+<div class="card">
+    <a href="{% url 'categoria_lista' %}" class="btn btn-secondary" style="margin-bottom: 1rem;">← Volver a categorías</a>
+    <h2>{{ categoria.nombre }}</h2>
+    <p style="color: #666; margin-top: 0.5rem;">{{ categoria.descripcion }}</p>
+    <p style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">Creado: {{ categoria.creado_en|date:"d/m/Y" }}</p>
+</div>
+
+<div class="card">
+    <h3>📖 Lecciones en esta categoría</h3>
+    {% if categoria.lecciones.all %}
+        <ul style="list-style: none; margin-top: 1rem;">
+            {% for leccion in categoria.lecciones.all %}
+            <li style="padding: 1rem; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <strong>{{ leccion.titulo }}</strong>
+                    <p style="color: #666; font-size: 0.9rem; margin-top: 0.25rem;">
+                        {{ leccion.contenido|truncatewords:15 }}
+                    </p>
+                </div>
+                <a href="{% url 'leccion_detalle' leccion.pk %}" class="btn">Ver lección</a>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p style="margin-top: 1rem;">No hay lecciones en esta categoría aún.</p>
+        <a href="{% url 'admin:basics_leccion_add' %}" class="btn" style="margin-top: 1rem;">Crear lección</a>
+    {% endif %}
+</div>
+{% endblock %}

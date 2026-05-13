@@ -1,0 +1,36 @@
+{% extends 'basics/base.html' %}
+
+{% block title %}Lecciones - Curso de Django{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>📖 Todas las Lecciones</h2>
+    <p style="color: #666; margin-top: 0.5rem;">Explora todas las lecciones disponibles en el curso</p>
+</div>
+
+<div style="margin-top: 1.5rem;">
+    {% for leccion in lecciones %}
+    <div class="card" style="margin-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem;">
+            <div style="flex: 1;">
+                <span style="background: #0c7c59; color: white; padding: 0.25rem 0.75rem; border-radius: 3px; font-size: 0.8rem;">
+                    {{ leccion.categoria.nombre }}
+                </span>
+                <h3 style="margin: 0.75rem 0;">{{ leccion.titulo }}</h3>
+                <p style="color: #666; line-height: 1.6;">{{ leccion.contenido|truncatewords:30 }}</p>
+                <p style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">
+                    ✍️ {{ leccion.ejercicios.count }} ejercicios | 
+                    📅 {{ leccion.actualizado_en|date:"d/m/Y" }}
+                </p>
+            </div>
+            <a href="{% url 'leccion_detalle' leccion.pk %}" class="btn">Ver lección</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="card">
+        <p>No hay lecciones disponibles aún.</p>
+        <a href="{% url 'admin:basics_leccion_add' %}" class="btn" style="margin-top: 1rem;">Crear primera lección</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

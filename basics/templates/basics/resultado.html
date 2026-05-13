@@ -1,0 +1,32 @@
+{% extends 'basics/base.html' %}
+
+{% block title %}Resultado - Curso de Django{% endblock %}
+
+{% block content %}
+<div class="card" style="{% if correcto %}border-left: 5px solid #28a745;{% else %}border-left: 5px solid #dc3545;{% endif %}">
+    <h2 style="{% if correcto %}color: #28a745;{% else %}color: #dc3545;{% endif %}">
+        {% if correcto %}✅ ¡Correcto!{% else %}❌ Incorrecto{% endif %}
+    </h2>
+    
+    <div style="margin-top: 1.5rem;">
+        <p><strong>Pregunta:</strong> {{ ejercicio.pregunta }}</p>
+        <p style="margin-top: 0.5rem;"><strong>Tu respuesta:</strong> {{ respuesta }}</p>
+        
+        {% if not correcto %}
+        <p style="margin-top: 0.5rem; color: #28a745;"><strong>Respuesta correcta:</strong> {{ ejercicio.opcion_correcta }}</p>
+        {% endif %}
+        
+        {% if ejercicio.explicacion %}
+        <div style="margin-top: 1.5rem; padding: 1rem; background: #f8f9fa; border-radius: 5px;">
+            <strong>💡 Explicación:</strong>
+            <p style="margin-top: 0.5rem; line-height: 1.6;">{{ ejercicio.explicacion }}</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+        <a href="{% url 'leccion_detalle' ejercicio.leccion.pk %}" class="btn">Volver a la lección</a>
+        <a href="{% url 'verificar_ejercicio' ejercicio.pk %}" class="btn btn-secondary">Intentar de nuevo</a>
+    </div>
+</div>
+{% endblock %}
