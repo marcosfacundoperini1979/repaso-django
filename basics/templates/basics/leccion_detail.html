@@ -1,0 +1,45 @@
+{% extends 'basics/base.html' %}
+
+{% block title %}{{ leccion.titulo }} - Curso de Django{% endblock %}
+
+{% block content %}
+<div class="card">
+    <a href="{% url 'categoria_detalle' leccion.categoria.pk %}" class="btn btn-secondary" style="margin-bottom: 1rem;">← Volver a {{ leccion.categoria.nombre }}</a>
+    <h2>{{ leccion.titulo }}</h2>
+    <p style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">
+        Categoría: {{ leccion.categoria.nombre }} | 
+        Actualizado: {{ leccion.actualizado_en|date:"d/m/Y H:i" }}
+    </p>
+</div>
+
+<div class="card">
+    <h3>📝 Contenido de la lección</h3>
+    <div style="line-height: 1.8; margin-top: 1rem; white-space: pre-wrap;">{{ leccion.contenido }}</div>
+</div>
+
+<div class="card">
+    <h3>✍️ Ejercicios</h3>
+    {% if ejercicios %}
+        {% for ejercicio in ejercicios %}
+        <div style="padding: 1.5rem; border: 1px solid #e0e0e0; border-radius: 5px; margin-bottom: 1rem;">
+            <h4 style="margin-bottom: 1rem;">Ejercicio {{ forloop.counter }}: {{ ejercicio.pregunta }}</h4>
+            <form method="post" action="{% url 'verificar_ejercicio' ejercicio.pk %}" style="background: transparent; padding: 0; box-shadow: none;">
+                {% csrf_token %}
+                <div style="display: grid; gap: 0.75rem; max-width: 400px;">
+                    {% for opcion in ejercicio.get_opciones %}
+                    <label style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; background: #f8f9fa; border-radius: 5px; cursor: pointer;">
+                        <input type="radio" name="respuesta" value="{{ opcion }}" required>
+                        {{ opcion }}
+                    </label>
+                    {% endfor %}
+                </div>
+                <button type="submit" class="btn" style="margin-top: 1rem;">Verificar respuesta</button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No hay ejercicios en esta lección aún.</p>
+        <a href="{% url 'ejercicio_nuevo' leccion.pk %}" class="btn" style="margin-top: 1rem;">Crear ejercicio</a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'basics/base.html' %}
+
+{% block title %}Categorías - Curso de Django{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>📚 Todas las Categorías</h2>
+    <p style="color: #666; margin-top: 0.5rem;">Explora las diferentes categorías disponibles en el curso</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+    {% for categoria in categorias %}
+    <div class="card">
+        <h3>{{ categoria.nombre }}</h3>
+        <p style="color: #666; margin: 0.75rem 0;">{{ categoria.descripcion|truncatewords:25 }}</p>
+        <p style="color: #999; font-size: 0.9rem;">
+            📖 {{ categoria.lecciones.count }} lecciones | 
+            📅 {{ categoria.creado_en|date:"d/m/Y" }}
+        </p>
+        <a href="{% url 'categoria_detalle' categoria.pk %}" class="btn" style="margin-top: 1rem;">Ver categoría →</a>
+    </div>
+    {% empty %}
+    <div class="card" style="grid-column: 1 / -1;">
+        <p>No hay categorías disponibles aún.</p>
+        <a href="{% url 'admin:basics_categoria_add' %}" class="btn" style="margin-top: 1rem;">Crear primera categoría</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
